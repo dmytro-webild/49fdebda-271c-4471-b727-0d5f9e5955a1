@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #2a2d31;
+  --primary-cta: #1f1215;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #1a1c1e;
-  --secondary-cta-text: #eeeeef;
-  --background-accent: #ff6b1f;
+  --secondary-cta: #f6f3f3;
+  --secondary-cta-text: #1f1215;
+  --background-accent: #ff4f4f;
 
-  --background: #101112;
-  --foreground: #eeeeef;
-  --card: #1a1c1e;
+  --background: #ffffff;
+  --foreground: #1f1215;
+  --card: #f3f0f0;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,20 +25,20 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1a1c1e;
-  --muted-foreground: #a5a8ac;
+  --muted: #f3f0f0;
+  --muted-foreground: #5e5357;
   --accent: var(--background-accent);
-  --accent-foreground: #1c1f22;
-  --deep: #222528;
+  --accent-foreground: #1f1215;
+  --deep: #1f1215;
   --deep-foreground: #ffffff;
   --destructive: #fb6b3c;
   --destructive-foreground: #052424;
-  --border: #2c2f33;
+  --border: #e0dadb;
   --input: #dadede;
   --ring: var(--primary-cta);
 
-  --font-heading: "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
   --heading-weight: 400;
   --heading-tracking: -0.04em;
@@ -122,14 +122,14 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 400;
     letter-spacing: -0.01em;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -301,9 +301,9 @@
   [data-card="deep"] .kit-card {
     --foreground: var(--deep-foreground);
     --card-foreground: var(--deep-foreground);
-    --muted-foreground: #a5a8ac;
+    --muted-foreground: #5e5357;
     --primary: #121215;
-    --border: #2c2f33;
+    --border: #e0dadb;
     background: var(--deep);
     color: var(--deep-foreground);
   }
