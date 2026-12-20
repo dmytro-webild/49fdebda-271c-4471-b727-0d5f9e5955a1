@@ -113,7 +113,7 @@ const ScreenWellHero = ({
     } catch {
       return;
     }
-    const tone = new THREE.Color(0x052424);
+    const tone = new THREE.Color(0x08080a);
     const bg = getComputedStyle(section).backgroundColor;
     if (bg && bg.startsWith("rgb(")) tone.setStyle(bg);
 
@@ -376,14 +376,14 @@ const ScreenWellHero = ({
   return (
     <section
       ref={sectionRef}
-      className={cn("relative bg-[#052424] text-white", className)}
+      className={cn("relative bg-[#08080a] text-white", className)}
       style={{ height: `${Math.max(1.5, length) * 100}svh` }}
       aria-label={ariaLabel || title}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden">
         <div ref={canvasHostRef} className="absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--deep,#052424)_40%,transparent)_0%,transparent_50%,color-mix(in_srgb,var(--deep,#052424)_85%,transparent)_100%)]" />
-        <div ref={fadeRef} className="pointer-events-none absolute inset-0 bg-[#052424] opacity-0" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--deep,#08080a)_40%,transparent)_0%,transparent_50%,color-mix(in_srgb,var(--deep,#08080a)_85%,transparent)_100%)]" />
+        <div ref={fadeRef} className="pointer-events-none absolute inset-0 bg-[#08080a] opacity-0" />
         <div ref={copyRef} className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-6 px-5 text-center will-change-transform">
           {label && (
             <div className="flex items-center gap-[0.625rem] rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur-md">
