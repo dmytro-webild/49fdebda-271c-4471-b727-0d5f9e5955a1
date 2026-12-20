@@ -71,6 +71,70 @@ const exchange: ShapeBuilder = (N) =>
   });
 
 function buildTraderMan(add: Add) {
+  // --- 0. QUANT MATH BLACKBOARD WALL (Behind Trader from ref-1.jpg photo) ---
+  const bz = 3.0; // blackboard Z plane behind chair
+  // Blackboard panel & wooden frame
+  add(box(7.6, 4.4, 0.05, 0, 1.8, bz), 25);
+  add(box(7.8, 0.12, 0.1, 0, 4.0, bz), 20);
+  add(box(7.8, 0.12, 0.1, 0, -0.4, bz), 20);
+  add(box(0.12, 4.4, 0.1, -3.8, 1.8, bz), 20);
+  add(box(0.12, 4.4, 0.1, 3.8, 1.8, bz), 20);
+
+  // Math Formula 1: dS_t = \mu S_t dt + \sigma S_t dW_t
+  add(box(0.15, 0.4, 0.02, -2.8, 3.3, bz - 0.05), 30);
+  add(box(0.2, 0.35, 0.02, -2.5, 3.3, bz - 0.05), 30);
+  add(box(0.1, 0.18, 0.02, -2.35, 3.15, bz - 0.05), 25);
+  add(box(0.25, 0.04, 0.02, -2.1, 3.35, bz - 0.05), 25);
+  add(box(0.25, 0.04, 0.02, -2.1, 3.25, bz - 0.05), 25);
+  add(box(0.18, 0.35, 0.02, -1.75, 3.3, bz - 0.05), 30);
+  add(box(0.2, 0.35, 0.02, -1.45, 3.3, bz - 0.05), 30);
+  add(box(0.1, 0.18, 0.02, -1.3, 3.15, bz - 0.05), 25);
+  add(box(0.15, 0.4, 0.02, -1.05, 3.3, bz - 0.05), 30);
+  add(box(0.2, 0.04, 0.02, -0.75, 3.3, bz - 0.05), 25);
+  add(box(0.04, 0.2, 0.02, -0.75, 3.3, bz - 0.05), 25);
+  add(new THREE.TorusGeometry(0.1, 0.02, 6, 16).translate(-0.45, 3.3, bz - 0.05), 25);
+  add(box(0.2, 0.35, 0.02, -0.2, 3.3, bz - 0.05), 30);
+  add(box(0.25, 0.35, 0.02, 0.15, 3.3, bz - 0.05), 30);
+
+  // Math Formula 2: V = E[ e^{-rT} max(S_T - K, 0) ]
+  add(box(0.25, 0.38, 0.02, -2.8, 2.5, bz - 0.05), 30);
+  add(box(0.25, 0.04, 0.02, -2.4, 2.55, bz - 0.05), 25);
+  add(box(0.25, 0.04, 0.02, -2.4, 2.45, bz - 0.05), 25);
+  add(box(0.22, 0.38, 0.02, -2.0, 2.5, bz - 0.05), 30);
+  add(box(0.04, 0.45, 0.02, -1.7, 2.5, bz - 0.05), 25);
+  add(box(0.18, 0.3, 0.02, -1.4, 2.5, bz - 0.05), 25);
+  add(box(0.15, 0.18, 0.02, -1.2, 2.68, bz - 0.05), 25);
+  add(box(0.45, 0.28, 0.02, -0.75, 2.48, bz - 0.05), 30);
+  add(box(0.04, 0.42, 0.02, -0.4, 2.5, bz - 0.05), 25);
+  add(box(0.2, 0.35, 0.02, -0.15, 2.5, bz - 0.05), 25);
+  add(box(0.18, 0.04, 0.02, 0.1, 2.5, bz - 0.05), 25);
+  add(box(0.2, 0.35, 0.02, 0.35, 2.5, bz - 0.05), 25);
+  add(box(0.04, 0.45, 0.02, 0.7, 2.5, bz - 0.05), 25);
+
+  // Math Formula 3: \sum_{i=1}^n w_i x_i
+  add(box(0.5, 0.05, 0.02, -2.6, 1.6, bz - 0.05), 30);
+  add(new THREE.BoxGeometry(0.45, 0.05, 0.02).rotateZ(-0.7).translate(-2.7, 1.35, bz - 0.05), 30);
+  add(new THREE.BoxGeometry(0.45, 0.05, 0.02).rotateZ(0.7).translate(-2.7, 1.1, bz - 0.05), 30);
+  add(box(0.5, 0.05, 0.02, -2.6, 0.85, bz - 0.05), 30);
+  add(box(0.22, 0.18, 0.02, -2.6, 0.65, bz - 0.05), 25);
+  add(box(0.12, 0.15, 0.02, -2.6, 1.8, bz - 0.05), 25);
+  add(box(0.4, 0.3, 0.02, -2.0, 1.2, bz - 0.05), 30);
+
+  // Sharpe ratio graph (Right side of blackboard)
+  add(box(0.03, 2.2, 0.02, 1.6, 1.8, bz - 0.05), 35);
+  add(box(2.2, 0.03, 0.02, 2.7, 0.7, bz - 0.05), 35);
+  add(new THREE.ConeGeometry(0.08, 0.2, 8).translate(1.6, 2.9, bz - 0.05), 20);
+  add(new THREE.ConeGeometry(0.08, 0.2, 8).rotateZ(-Math.PI / 2).translate(3.8, 0.7, bz - 0.05), 20);
+  const curvePts = [[1.6, 0.8], [1.9, 1.1], [2.3, 1.5], [2.8, 2.0], [3.4, 2.5], [3.7, 2.7]];
+  for (let i = 0; i < curvePts.length - 1; i++) {
+    const [x1, y1] = curvePts[i];
+    const [x2, y2] = curvePts[i + 1];
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    add(new THREE.BoxGeometry(len, 0.04, 0.02).rotateZ(ang).translate((x1 + x2) / 2, (y1 + y2) / 2, bz - 0.05), 35);
+  }
+  add(box(0.8, 0.3, 0.02, 2.7, 0.3, bz - 0.05), 30);
+
   // --- 1. DESK & WORKSTATION ---
   add(box(7.5, 0.2, 3.8, 0, 0, 0), 20);
   for (const x of [-3.2, 3.2]) {
@@ -136,7 +200,7 @@ function buildTraderMan(add: Add) {
   add(new THREE.CylinderGeometry(0.16, 0.14, 0.4, 20).translate(1.6, 0.3, 0.8), 20);
   add(new THREE.CylinderGeometry(0.14, 0.14, 0.45, 16).translate(2.1, 0.32, 0.6), 20);
 
-  // --- 4. TRADER MAN & OFFICE CHAIR ---
+  // --- 4. TRADER MAN & EXECUTIVE CHAIR (matching photo ref-1.jpg) ---
   const chairZ = 2.0;
   for (let i = 0; i < 5; i++) {
     const ang = (i / 5) * Math.PI * 2;
@@ -145,15 +209,31 @@ function buildTraderMan(add: Add) {
   }
   add(new THREE.CylinderGeometry(0.12, 0.15, 1.2, 16).translate(-0.4, -2.0, chairZ), 20);
   add(box(1.6, 0.22, 1.6, -0.4, -1.3, chairZ), 30);
-  add(box(1.5, 2.0, 0.22, -0.4, -0.2, chairZ + 0.75).rotateX(-0.12), 35);
+  add(box(1.5, 2.2, 0.22, -0.4, -0.1, chairZ + 0.75).rotateX(-0.1), 35);
+  add(box(1.0, 0.45, 0.25, -0.4, 1.1, chairZ + 0.85).rotateX(-0.1), 30);
   for (const s of [-1, 1]) {
     add(box(0.14, 0.4, 0.9, -0.4 + s * 0.85, -0.9, chairZ - 0.1), 20);
   }
 
-  add(new THREE.SphereGeometry(0.48, 20, 20).translate(-0.4, 1.5, chairZ - 0.1), 35);
-  add(new THREE.SphereGeometry(0.5, 16, 16).translate(-0.4, 1.56, chairZ - 0.05), 25);
-  add(new THREE.CylinderGeometry(0.18, 0.2, 0.35, 16).translate(-0.4, 1.1, chairZ - 0.1), 25);
-  add(box(1.4, 1.5, 0.9, -0.4, 0.2, chairZ - 0.1), 40);
+  // Head and Face (user from ref-1.jpg)
+  add(new THREE.SphereGeometry(0.46, 22, 22).translate(-0.4, 1.5, chairZ - 0.1), 35);
+  add(new THREE.CylinderGeometry(0.18, 0.2, 0.38, 16).translate(-0.4, 1.08, chairZ - 0.1), 25);
+
+  // Wavy/textured top hair (clustered curls) matching ref-1.jpg photo
+  for (let hx = -0.3; hx <= 0.3; hx += 0.15) {
+    for (let hz = -0.25; hz <= 0.15; hz += 0.15) {
+      const topDist = Math.hypot(hx, hz);
+      if (topDist < 0.38) {
+        add(new THREE.SphereGeometry(0.14, 10, 10).translate(-0.4 + hx, 1.9 + Math.cos(hx * 3) * 0.05, chairZ - 0.1 + hz), 25);
+      }
+    }
+  }
+
+  // Suit Blazer & Crew-neck shirt (from ref-1.jpg)
+  add(box(1.5, 1.4, 0.85, -0.4, 0.2, chairZ - 0.1), 40);
+  add(box(0.18, 0.8, 0.12, -0.65, 0.45, chairZ - 0.45).rotateZ(0.2), 30);
+  add(box(0.18, 0.8, 0.12, -0.15, 0.45, chairZ - 0.45).rotateZ(-0.2), 30);
+  add(box(0.5, 0.7, 0.1, -0.4, 0.4, chairZ - 0.42), 25);
   add(box(0.6, 0.12, 0.4, -0.4, 0.92, chairZ - 0.25), 25);
 
   for (const s of [-1, 1]) {

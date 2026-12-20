@@ -6,10 +6,13 @@ import FaqLimeAccordion from "@/components/sections/faq/FaqLimeAccordion";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
+import ScrollDayBalanceCounter from "@/components/kit/ScrollDayBalanceCounter";
 
 export default function HomePage() {
   return (
     <>
+      <ScrollDayBalanceCounter />
+
       <ParticleYardStage
         introDelay={2.1}
         variant="finance"
