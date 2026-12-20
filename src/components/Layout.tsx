@@ -81,20 +81,41 @@ export default function Layout() {
                   href: "#contact"
                 }
               ]
+            },
+            {
+              title: "Contact Emails",
+              links: [
+                {
+                  text: "illia@goldenfeller.com (Personal)",
+                  href: "mailto:illia@goldenfeller.com"
+                },
+                {
+                  text: "ir@goldenfeller.com (Investors)",
+                  href: "mailto:ir@goldenfeller.com"
+                },
+                {
+                  text: "info@goldenfeller.com (Info & Press)",
+                  href: "mailto:info@goldenfeller.com"
+                }
+              ]
             }
           ]}
           socials={[
             {
-              text: "LinkedIn",
-              href: "#"
+              text: "YouTube",
+              href: "https://youtube.com/@goldenfeller?si=_LFs98K48JQcua9A"
             },
             {
-              text: "Twitter",
-              href: "#"
+              text: "Telegram",
+              href: "https://t.me/GOLDENFELLER"
             },
             {
               text: "Instagram",
-              href: "#"
+              href: "https://www.instagram.com/goldenfeller?avpt=bmhuMXZvbGNvMTg="
+            },
+            {
+              text: "TikTok",
+              href: "https://www.tiktok.com/@goldenfeller?_r=1&_t=ZS-9CMBGQK02lS"
             }
           ]}
           copyright="© 2026 GOLDENFELLER. All rights reserved."

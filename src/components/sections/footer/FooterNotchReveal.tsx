@@ -45,14 +45,19 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
             </div>
 
             {(columns.length > 0 || socials.length > 0) && (
-              <div className="grid min-w-0 grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3rem)] sm:grid-cols-3 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+              <div className="grid min-w-0 grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3rem)] sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:col-span-8 lg:col-start-5 xl:col-span-8 xl:col-start-5">
                 {columns.map((column, i) => (
                   <nav key={`${i}-${column.title}`} aria-label={column.title} className="min-w-0">
                     <p className="font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[var(--label-tracking)]">{column.title}</p>
                     <ul className="mt-[clamp(1.5rem,3vw,2.25rem)] flex flex-col gap-[0.6rem]">
                       {column.links.map((link, j) => (
                         <li key={`${j}-${link.text}`}>
-                          <a href={link.href} className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent">
+                          <a
+                            href={link.href}
+                            target={link.href.startsWith("http") ? "_blank" : undefined}
+                            rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                            className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent"
+                          >
                             {link.text}
                           </a>
                         </li>
@@ -62,10 +67,16 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                 ))}
                 {socials.length > 0 && (
                   <nav aria-label="Social" className="col-span-2 min-w-0 sm:col-span-1">
-                    <ul className="flex flex-wrap gap-x-[1.25rem] gap-y-[0.75rem] sm:flex-col">
+                    <p className="font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[var(--label-tracking)]">Social Media</p>
+                    <ul className="mt-[clamp(1.5rem,3vw,2.25rem)] flex flex-col gap-[0.6rem]">
                       {socials.map((social, i) => (
                         <li key={`${i}-${social.text}`}>
-                          <a href={social.href} className="btn-link text-deep-foreground hover:text-accent">
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-link text-deep-foreground hover:text-accent"
+                          >
                             {social.text}
                           </a>
                         </li>

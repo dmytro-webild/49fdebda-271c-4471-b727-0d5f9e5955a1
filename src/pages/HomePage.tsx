@@ -190,6 +190,43 @@ Today"
             "Confirm API setup or direct investment",
             "Begin trading with monthly profit split"
           ]}
+          emailsTitle="Official Email Contacts"
+          emails={[
+            {
+              label: "Personal Email",
+              email: "illia@goldenfeller.com",
+              description: "Direct contact"
+            },
+            {
+              label: "Investor Relations",
+              email: "ir@goldenfeller.com",
+              description: "For investors"
+            },
+            {
+              label: "General & Press",
+              email: "info@goldenfeller.com",
+              description: "Info, press & reports"
+            }
+          ]}
+          socialsTitle="Official Social Channels"
+          socials={[
+            {
+              name: "YouTube",
+              href: "https://youtube.com/@goldenfeller?si=_LFs98K48JQcua9A"
+            },
+            {
+              name: "Telegram",
+              href: "https://t.me/GOLDENFELLER"
+            },
+            {
+              name: "Instagram",
+              href: "https://www.instagram.com/goldenfeller?avpt=bmhuMXZvbGNvMTg="
+            },
+            {
+              name: "TikTok",
+              href: "https://www.tiktok.com/@goldenfeller?_r=1&_t=ZS-9CMBGQK02lS"
+            }
+          ]}
           note="Transparent monthly profit splits"
           topics={[
             "Direct Investment",

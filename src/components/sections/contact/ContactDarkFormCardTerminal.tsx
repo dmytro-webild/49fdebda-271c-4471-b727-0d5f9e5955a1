@@ -11,6 +11,17 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Logo = { imageSrc: string; imageAlt?: string };
 
+export type ContactEmail = {
+  label: string;
+  email: string;
+  description?: string;
+};
+
+export type SocialItem = {
+  name: string;
+  href: string;
+};
+
 type FieldKey = "name" | "role" | "phone" | "email" | "company" | "topic";
 
 type ContactData = Record<FieldKey, string>;
@@ -21,6 +32,10 @@ type ContactDarkFormCardTerminalProps = {
   description?: string;
   itemsTitle?: string;
   items?: string[];
+  emailsTitle?: string;
+  emails?: ContactEmail[];
+  socialsTitle?: string;
+  socials?: SocialItem[];
   note?: string;
   logosTitle?: string;
   logos?: Logo[];
@@ -34,6 +49,49 @@ type ContactDarkFormCardTerminalProps = {
   onSubmit?: (data: ContactData) => void;
   ariaLabel?: string;
   className?: string;
+};
+
+const SocialIcon = ({ name, className }: { name: string; className?: string }) => {
+  const n = name.toLowerCase();
+  if (n.includes("youtube")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.56 49.56 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+        <polygon points="10 15 15 12 10 9 10 15" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (n.includes("telegram")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="m22 2-7 20-4-9-9-4Z" />
+        <path d="M22 2 11 13" />
+      </svg>
+    );
+  }
+  if (n.includes("instagram")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+    );
+  }
+  if (n.includes("tiktok")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="16" />
+      <line x1="8" y1="12" x2="16" y2="12" />
+    </svg>
+  );
 };
 
 const defaultLabels: Record<FieldKey, string> = {
@@ -67,6 +125,10 @@ const ContactDarkFormCardTerminal = ({
   description,
   itemsTitle,
   items = [],
+  emailsTitle,
+  emails = [],
+  socialsTitle,
+  socials = [],
   note,
   logosTitle,
   logos = [],
@@ -91,7 +153,7 @@ const ContactDarkFormCardTerminal = ({
   });
   const text = { ...defaultLabels, ...labels };
   const hint = { ...defaultHints, ...placeholders };
-  const hasSide = items.length > 0 || !!note || logos.length > 0;
+  const hasSide = items.length > 0 || emails.length > 0 || socials.length > 0 || !!note || logos.length > 0;
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
@@ -126,6 +188,52 @@ const ContactDarkFormCardTerminal = ({
                       </li>
                     ))}
                   </ol>
+                </div>
+              )}
+              {emails.length > 0 && (
+                <div className="flex flex-col gap-[1rem]">
+                  {emailsTitle && (
+                    <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground [overflow-wrap:anywhere]">{emailsTitle}</p>
+                  )}
+                  <div className="grid gap-[0.75rem]">
+                    {emails.map((item, index) => (
+                      <a
+                        key={index}
+                        href={`mailto:${item.email}`}
+                        className="group flex flex-col justify-between gap-1 rounded-[calc(var(--radius-card)*0.5)] border border-border bg-card/40 p-4 transition-all duration-300 hover:border-accent hover:bg-card/80 sm:flex-row sm:items-center sm:gap-4"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{item.label}</p>
+                          <p className="font-mono text-[length:var(--text-body)] font-medium text-foreground transition-colors duration-300 group-hover:text-accent [overflow-wrap:anywhere]">{item.email}</p>
+                        </div>
+                        {item.description && (
+                          <span className="shrink-0 text-[0.8125rem] text-muted-foreground">{item.description}</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {socials.length > 0 && (
+                <div className="flex flex-col gap-[1rem]">
+                  {socialsTitle && (
+                    <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground [overflow-wrap:anywhere]">{socialsTitle}</p>
+                  )}
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    {socials.map((social, index) => (
+                      <a
+                        key={index}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-center gap-2 rounded-[calc(var(--radius-card)*0.4)] border border-border bg-card/40 px-3 py-3 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground transition-all duration-300 hover:border-accent hover:bg-card/80 hover:text-accent"
+                      >
+                        <SocialIcon name={social.name} className="size-4 transition-transform duration-300 group-hover:scale-110" />
+                        <span>{social.name}</span>
+                        <span aria-hidden="true" className="text-[0.75rem] opacity-60 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
               )}
               {note && (
