@@ -6,13 +6,10 @@ import FaqLimeAccordion from "@/components/sections/faq/FaqLimeAccordion";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
-import ScrollDayBalanceCounter from "@/components/kit/ScrollDayBalanceCounter";
 
 export default function HomePage() {
   return (
     <>
-      <ScrollDayBalanceCounter />
-
       <ParticleYardStage
         introDelay={2.1}
         variant="finance"
@@ -46,6 +43,17 @@ export default function HomePage() {
           description="Professional trading strategies designed for consistent growth and transparent profit sharing for serious investors."
           items={[
             {
+              label: "Lead Trader",
+              title: "Illia — Quantitative Strategy",
+              description: "Proprietary XAUUSD market models developed and executed by Illia, designed for steady monthly returns and strict capital preservation.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3Nke5rZaTSvjAyBqPLQJCG0OYYV/uploaded-1797797820960-6xb10p6m.jpg",
+              imageAlt: "Illia - Quantitative Lead Trader",
+              cta: {
+                text: "Meet Trader",
+                href: "#process"
+              }
+            },
+            {
               label: "Direct Model",
               title: "Direct Investment",
               description: "Deposit capital directly into our trading pool. Profit is calculated monthly with transparent account management.",
@@ -76,17 +84,6 @@ export default function HomePage() {
               cta: {
                 text: "Learn Settlement",
                 href: "#process"
-              }
-            },
-            {
-              label: "Risk Strategy",
-              title: "Capital Protection",
-              description: "Every trade follows strict stop-loss parameters and proven risk protocols to preserve initial capital.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-laptop-running-data-insights-empty-dark-office-late-night_482257-130090.jpg",
-              imageAlt: "Close up of laptop running data insights in empty dark office late at night",
-              cta: {
-                text: "View Strategy",
-                href: "#contact"
               }
             }
           ]}
