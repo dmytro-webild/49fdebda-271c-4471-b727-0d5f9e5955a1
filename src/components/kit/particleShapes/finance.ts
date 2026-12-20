@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { cloud, rnd, type Add } from "./sample";
-import { box, extrude, globe, lathe, plan, scatter } from "./parts";
+import { box, globe, lathe, plan, scatter } from "./parts";
 import type { ParticleSet, ShapeBuilder } from "./types";
 
 const COIN_T = 0.17;
@@ -41,34 +41,8 @@ function buildCoins(add: Add) {
   coin(add, at(-1.2, COIN_T / 2, 1.7, 0, 0.6), 1, true);
 }
 
-function buildCard(add: Add) {
-  const W = 8.56;
-  const H = 5.398;
-  const r = 0.32;
-  const s = new THREE.Shape();
-  s.moveTo(-W / 2 + r, -H / 2);
-  s.lineTo(W / 2 - r, -H / 2);
-  s.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + r);
-  s.lineTo(W / 2, H / 2 - r);
-  s.quadraticCurveTo(W / 2, H / 2, W / 2 - r, H / 2);
-  s.lineTo(-W / 2 + r, H / 2);
-  s.quadraticCurveTo(-W / 2, H / 2, -W / 2, H / 2 - r);
-  s.lineTo(-W / 2, -H / 2 + r);
-  s.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + r, -H / 2);
-  add(extrude(s, 0.076), 30);
-  const f = 0.04;
-  add(box(1.1, 0.85, 0.02, -2.6, 0.45, f));
-  for (const y of [0.25, 0.45, 0.65]) add(box(1.1, 0.02, 0.025, -2.6, y, f));
-  add(box(0.02, 0.85, 0.025, -2.6, 0.45, f));
-  for (let g = 0; g < 4; g++) for (let i = 0; i < 4; i++) add(box(0.28, 0.42, 0.03, -3.4 + g * 1.9 + i * 0.4, -0.75, f), 40);
-  for (let i = 0; i < 9; i++) add(box(0.22, 0.26, 0.03, -3.6 + i * 0.32, -1.75, f), 40);
-  for (let i = 0; i < 4; i++) add(new THREE.TorusGeometry(0.18 + i * 0.16, 0.02, 4, 24, Math.PI / 2).rotateZ(-Math.PI / 4).translate(-1.75, 0.45, f), 60);
-  add(new THREE.TorusGeometry(0.55, 0.03, 4, 40).translate(3.1, -1.75, f), 60);
-  add(new THREE.TorusGeometry(0.55, 0.03, 4, 40).translate(2.4, -1.75, f), 60);
-  add(box(W, 1.0, 0.02, 0, 1.6, -f));
-}
-
 const coins: ShapeBuilder = (count) => ({ ...cloud((add) => buildCoins((g, t) => add(g.rotateX(0.5), t)), count, 0.5), motion: "static" });
+
 const exchange: ShapeBuilder = (N) =>
   plan(N, 16, (p) => {
     p.rect(0, 1.2, 5.6, 2.9, { h: 0.12, fill: 0.05 });
@@ -95,8 +69,110 @@ const exchange: ShapeBuilder = (N) =>
     p.line(-7.6, -3.55, 7.6, -3.55, { w: 0.5 });
     p.line(-7.6, -3.3, 7.6, -3.3, { dash: 0.18, w: 0.8 });
   });
-const card: ShapeBuilder = (count) => ({
-  ...cloud((add) => buildCard((g, thr) => add(g.rotateX(-0.5).rotateY(0.35), thr)), count, 0.4),
+
+function buildTraderMan(add: Add) {
+  // --- 1. DESK & WORKSTATION ---
+  add(box(7.5, 0.2, 3.8, 0, 0, 0), 20);
+  for (const x of [-3.2, 3.2]) {
+    add(box(0.25, 2.8, 0.25, x, -1.4, 0), 20);
+    add(box(0.35, 0.15, 3.2, x, -2.8, 0), 20);
+    add(box(0.35, 0.15, 3.2, x, -0.15, 0), 20);
+  }
+  add(box(6.2, 0.8, 0.08, 0, -0.7, -0.8), 25);
+  add(box(0.9, 1.8, 1.6, 2.2, -1.9, 0.2), 25);
+
+  // --- 2. MULTI-MONITOR SETUP (3 Trading Screens for XAUUSD) ---
+  add(box(2.8, 1.7, 0.08, 0, 1.8, -0.8), 30);
+  add(box(0.18, 0.9, 0.12, 0, 0.55, -0.8), 20);
+  add(box(0.8, 0.06, 0.6, 0, 0.13, -0.8), 20);
+  add(box(2.6, 0.08, 0.02, 0, 2.5, -0.74), 40);
+
+  const candleXs = [-1.0, -0.7, -0.4, -0.1, 0.2, 0.5, 0.8, 1.1];
+  const candleYs = [1.5, 1.8, 1.6, 2.1, 1.9, 2.3, 2.1, 2.4];
+  for (let i = 0; i < candleXs.length; i++) {
+    const x = candleXs[i];
+    const y = candleYs[i];
+    add(box(0.08, 0.4, 0.02, x, y, -0.74), 40);
+    add(box(0.02, 0.6, 0.02, x, y, -0.74), 40);
+  }
+  for (let i = 0; i < candleXs.length - 1; i++) {
+    const x1 = candleXs[i], y1 = candleYs[i] + 0.2;
+    const x2 = candleXs[i + 1], y2 = candleYs[i + 1] + 0.2;
+    const midX = (x1 + x2) / 2;
+    const midY = (y1 + y2) / 2;
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    add(new THREE.BoxGeometry(len, 0.03, 0.02).rotateZ(ang).translate(midX, midY, -0.74), 50);
+  }
+
+  const leftM = new THREE.Matrix4().compose(
+    new THREE.Vector3(-2.6, 1.8, -0.3),
+    new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.42),
+    new THREE.Vector3(1, 1, 1)
+  );
+  add(box(2.6, 1.6, 0.08, 0, 0, 0).applyMatrix4(leftM), 30);
+  add(box(0.18, 0.9, 0.12, 0, -1.25, 0).applyMatrix4(leftM), 20);
+  add(box(0.8, 0.06, 0.6, 0, -1.67, 0).applyMatrix4(leftM), 20);
+  for (let y = -0.4; y <= 0.4; y += 0.25) {
+    add(box(2.4, 0.02, 0.02, 0, y, 0.05).applyMatrix4(leftM), 35);
+  }
+
+  const rightM = new THREE.Matrix4().compose(
+    new THREE.Vector3(2.6, 1.8, -0.3),
+    new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -0.42),
+    new THREE.Vector3(1, 1, 1)
+  );
+  add(box(2.6, 1.6, 0.08, 0, 0, 0).applyMatrix4(rightM), 30);
+  add(box(0.18, 0.9, 0.12, 0, -1.25, 0).applyMatrix4(rightM), 20);
+  add(box(0.8, 0.06, 0.6, 0, -1.67, 0).applyMatrix4(rightM), 20);
+  for (let r = 0; r < 5; r++) {
+    add(box(2.2, 0.12, 0.02, 0, 0.5 - r * 0.24, 0.05).applyMatrix4(rightM), 35);
+  }
+
+  // --- 3. DESK ACCESSORIES ---
+  add(box(1.3, 0.06, 0.45, -0.3, 0.13, 0.7), 25);
+  add(box(0.8, 0.02, 0.6, 0.8, 0.11, 0.7), 20);
+  add(box(0.22, 0.1, 0.35, 0.8, 0.16, 0.7), 25);
+  add(new THREE.CylinderGeometry(0.16, 0.14, 0.4, 20).translate(1.6, 0.3, 0.8), 20);
+  add(new THREE.CylinderGeometry(0.14, 0.14, 0.45, 16).translate(2.1, 0.32, 0.6), 20);
+
+  // --- 4. TRADER MAN & OFFICE CHAIR ---
+  const chairZ = 2.0;
+  for (let i = 0; i < 5; i++) {
+    const ang = (i / 5) * Math.PI * 2;
+    add(box(0.12, 0.1, 1.1, -0.4, -2.6, chairZ).rotateY(ang), 20);
+    add(new THREE.SphereGeometry(0.1, 12, 12).translate(-0.4 + Math.sin(ang) * 1.1, -2.7, chairZ + Math.cos(ang) * 1.1), 15);
+  }
+  add(new THREE.CylinderGeometry(0.12, 0.15, 1.2, 16).translate(-0.4, -2.0, chairZ), 20);
+  add(box(1.6, 0.22, 1.6, -0.4, -1.3, chairZ), 30);
+  add(box(1.5, 2.0, 0.22, -0.4, -0.2, chairZ + 0.75).rotateX(-0.12), 35);
+  for (const s of [-1, 1]) {
+    add(box(0.14, 0.4, 0.9, -0.4 + s * 0.85, -0.9, chairZ - 0.1), 20);
+  }
+
+  add(new THREE.SphereGeometry(0.48, 20, 20).translate(-0.4, 1.5, chairZ - 0.1), 35);
+  add(new THREE.SphereGeometry(0.5, 16, 16).translate(-0.4, 1.56, chairZ - 0.05), 25);
+  add(new THREE.CylinderGeometry(0.18, 0.2, 0.35, 16).translate(-0.4, 1.1, chairZ - 0.1), 25);
+  add(box(1.4, 1.5, 0.9, -0.4, 0.2, chairZ - 0.1), 40);
+  add(box(0.6, 0.12, 0.4, -0.4, 0.92, chairZ - 0.25), 25);
+
+  for (const s of [-1, 1]) {
+    add(box(0.3, 0.8, 0.35, -0.4 + s * 0.72, 0.3, chairZ - 0.15).rotateX(0.4), 30);
+  }
+  add(new THREE.CylinderGeometry(0.13, 0.11, 1.2, 12).rotateX(Math.PI / 2 - 0.2).rotateY(0.15).translate(-0.6, 0.2, chairZ - 0.7), 30);
+  add(box(0.25, 0.1, 0.25, -0.5, 0.18, 0.7), 25);
+  add(new THREE.CylinderGeometry(0.13, 0.11, 1.2, 12).rotateX(Math.PI / 2 - 0.2).rotateY(-0.35).translate(0.0, 0.2, chairZ - 0.7), 30);
+  add(box(0.25, 0.1, 0.25, 0.8, 0.18, 0.7), 25);
+
+  for (const s of [-1, 1]) {
+    add(box(0.4, 0.35, 1.2, -0.4 + s * 0.38, -1.2, chairZ - 0.6), 30);
+    add(box(0.35, 1.3, 0.35, -0.4 + s * 0.38, -2.0, chairZ - 1.1), 30);
+    add(box(0.38, 0.2, 0.6, -0.4 + s * 0.38, -2.7, chairZ - 1.25), 25);
+  }
+}
+
+const traderMan: ShapeBuilder = (count) => ({
+  ...cloud((add) => buildTraderMan((g, thr) => add(g.rotateX(-0.15).rotateY(0.45), thr)), count, 0.4),
   motion: "static",
 });
 
@@ -124,7 +200,7 @@ export const finance: ParticleSet = {
   industries: ["finance", "fintech", "banking", "investment", "insurance", "accounting", "crypto", "payments", "treasury"],
   hero: coins,
   overview: exchange,
-  scan: card,
+  scan: traderMan,
   ambient: ledger,
   close: globe(0),
   scanBox: true,
