@@ -182,7 +182,9 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
         <ContactDarkFormCardTerminal
           label="Ready to Trade?"
-          title="Contact Golden Feller Today"
+          title="Contact 
+GOLDENFELLER 
+Today"
           description="Start your partnership with Golden Feller today and secure your financial future."
           itemsTitle="What Happens Next"
           items={[
