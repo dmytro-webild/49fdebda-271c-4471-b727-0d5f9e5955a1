@@ -39,7 +39,7 @@ export default function HomePage() {
       <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
         <FeaturesExpandCards
           label="Trading Models"
-          title="Build Wealth with Golden Feller"
+          title="Build Wealth with GOLDENFELLER"
           description="Professional trading strategies designed for consistent growth and transparent profit sharing for serious investors."
           items={[
             {
