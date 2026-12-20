@@ -183,7 +183,7 @@ export default function HomePage() {
           title="Contact 
 GOLDENFELLER 
 Today"
-          description="Start your partnership with Golden Feller today and secure your financial future."
+          description="Start your partnership with Goldenfeller today and secure your financial future."
           itemsTitle="What Happens Next"
           items={[
             "We review your preferred capital model",
