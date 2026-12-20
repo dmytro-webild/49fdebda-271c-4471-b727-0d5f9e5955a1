@@ -119,14 +119,14 @@ const ProcessParticleGate = ({
                   <div className="relative h-12 w-12 overflow-hidden rounded-full border border-[var(--accent)] shadow-md shrink-0">
                     <Media
                       src={traderPhoto}
-                      alt="Illia - Lead Quantitative Trader"
+                      alt="ILLIA - Lead Quantitative Trader"
                       className="h-full w-full object-cover"
                     />
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
                       <p className="font-[family-name:var(--font-heading)] text-sm font-bold text-foreground">
-                        Illia
+                        ILLIA
                       </p>
                       <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
                     </div>
