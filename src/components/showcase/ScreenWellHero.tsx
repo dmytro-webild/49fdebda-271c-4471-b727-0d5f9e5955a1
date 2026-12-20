@@ -29,10 +29,10 @@ const DEFAULT_TRADING_SCREENS = [
   "https://img.b2bpic.net/free-photo/graphic-investment-stock-market-data-analysis-business_53876-167115.jpg",
   "https://img.b2bpic.net/free-photo/digital-devices-displaying-company-data_482257-119238.jpg",
   "https://img.b2bpic.net/free-photo/close-up-laptop-running-data-insights-empty-dark-office-late-night_482257-130090.jpg",
-  "photo://financial trading chart monitor dashboard live candlestick graph",
-  "photo://stock market crypto trading multi monitor workstation",
-  "photo://forex trading screen technical analysis candlestick chart",
-  "photo://financial stock index performance analytics dashboard"
+  "https://img.b2bpic.net/free-photo/bearded-businessman-taking-notes-while-checking-stock-market-from-home-office_482257-29626.jpg",
+  "https://img.b2bpic.net/free-photo/army-officer-uses-satellite-radar-footage-greenscreen-command-post_482257-89875.jpg",
+  "https://img.b2bpic.net/free-photo/graphics-laptop_1134-237.jpg",
+  "https://img.b2bpic.net/free-photo/technology-hologram-indoors_23-2151833340.jpg"
 ];
 
 const RADIUS = 5;
