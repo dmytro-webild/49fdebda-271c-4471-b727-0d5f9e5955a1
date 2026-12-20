@@ -112,8 +112,6 @@ export default function HomePage() {
               description: "Withdraw your profits directly to your bank account or choose to reinvest for continuous compound growth."
             }
           ]}
-          scanLabel="Profit Split: 56% / 44%"
-          scanMeta="Win Rate: 82%"
         />
       </div>
 
