@@ -10,15 +10,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #2a2d31;
+  --primary-cta: #25282b;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #1a1c1e;
-  --secondary-cta-text: #eeeeef;
-  --background-accent: #ff6b1f;
+  --secondary-cta: #181a1c;
+  --secondary-cta-text: #efefec;
+  --background-accent: #f2e600;
 
-  --background: #101112;
-  --foreground: #eeeeef;
-  --card: #1a1c1e;
+  --background: #0d0f10;
+  --foreground: #efefec;
+  --card: #181a1c;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,15 +26,15 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1a1c1e;
-  --muted-foreground: #a5a8ac;
+  --muted: #181a1c;
+  --muted-foreground: #a6a9a6;
   --accent: var(--background-accent);
-  --accent-foreground: #1c1f22;
-  --deep: #222528;
+  --accent-foreground: #14171a;
+  --deep: #1e2124;
   --deep-foreground: #ffffff;
   --destructive: #fb6b3c;
   --destructive-foreground: #052424;
-  --border: #2c2f33;
+  --border: #2a2d30;
   --input: #dadede;
   --ring: var(--primary-cta);
 
@@ -302,9 +302,9 @@
   [data-card="deep"] .kit-card {
     --foreground: var(--deep-foreground);
     --card-foreground: var(--deep-foreground);
-    --muted-foreground: #a5a8ac;
+    --muted-foreground: #a6a9a6;
     --primary: #052424;
-    --border: #2c2f33;
+    --border: #2a2d30;
     background: var(--deep);
     color: var(--deep-foreground);
   }
