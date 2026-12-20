@@ -83,7 +83,9 @@ const ProcessParticleGate = ({
     };
   }, []);
 
-  const growthPercent = Math.round(progress * 100);
+  const currentBalance = Math.round(100000 + progress * 27533);
+  const currentProfitPercent = (progress * 27.53).toFixed(2);
+  const formattedBalance = `$${currentBalance.toLocaleString("en-US")}`;
 
   return (
     <section ref={sectionRef} data-particle="scan" aria-label={ariaLabel ?? title} className={cn("relative z-[1] overflow-clip py-[var(--section-space)] text-deep-foreground", className)}>
@@ -171,19 +173,19 @@ const ProcessParticleGate = ({
               <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl border border-border bg-muted/40 p-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Account Status
+                    Account Balance
                   </p>
-                  <p className="font-[family-name:var(--font-heading)] text-xl font-extrabold tracking-tight text-foreground mt-1">
-                    Active Growth
+                  <p className="font-mono text-xl font-extrabold tracking-tight text-foreground mt-1">
+                    {formattedBalance}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Monthly Performance
+                    Profit Growth
                   </p>
-                  <p className="flex items-center justify-end gap-1 font-mono text-base font-bold text-[var(--accent)] mt-1">
+                  <p className="flex items-center justify-end gap-1 font-mono text-xl font-bold text-[var(--accent)] mt-1">
                     <TrendingUp className="h-4 w-4" />
-                    +{growthPercent}% Progress
+                    +{currentProfitPercent}%
                   </p>
                 </div>
               </div>
@@ -192,13 +194,13 @@ const ProcessParticleGate = ({
               <div className="mt-4 rounded-xl border border-border bg-muted/40 p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-[11px] text-muted-foreground">
-                    Day 1
+                    Day 1 ($100,000)
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-[var(--accent)]">
-                    Scroll to view progress: Day {day}
+                    Day {day} • {formattedBalance}
                   </span>
                   <span className="font-mono text-[11px] text-muted-foreground">
-                    Day 30
+                    Day 30 ($127,533)
                   </span>
                 </div>
 
