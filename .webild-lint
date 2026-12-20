@@ -1,0 +1,9 @@
+src/components/Layout.tsx
+src/components/sections/contact/ContactDarkFormCardTerminal.tsx
+src/components/sections/faq/FaqLimeAccordion.tsx
+src/components/sections/features/FeaturesExpandCards.tsx
+src/components/sections/features/ProcessParticleGate.tsx
+src/components/sections/footer/FooterNotchReveal.tsx
+src/components/sections/gallery/GalleryParticleYard.tsx
+src/components/sections/hero/HeroParticleTruck.tsx
+src/pages/HomePage.tsx
