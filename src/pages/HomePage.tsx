@@ -151,7 +151,7 @@ export default function HomePage() {
           title="Frequently Asked Questions"
           description="Clear answers regarding our profit models, trading approach, and partner expectations."
           contactLabel="Have Questions?"
-          contactTitle="Speak directly with Golden Feller about partnership details."
+          contactTitle="Speak directly with GOLDENFELLER about partnership details."
           contactButton={{
             text: "Contact Us",
             href: "#contact"
