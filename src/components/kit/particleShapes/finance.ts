@@ -1,47 +1,54 @@
 import * as THREE from "three";
 import { cloud, rnd, type Add } from "./sample";
-import { box, globe, lathe, plan, scatter } from "./parts";
+import { box, globe, plan, scatter } from "./parts";
 import type { ParticleSet, ShapeBuilder } from "./types";
 
-const COIN_T = 0.17;
+function buildTradingChart(add: Add) {
+  // 3D Trading Candlestick & Market Growth Chart
+  // Base chart axes & grid lines
+  add(box(8.0, 0.05, 0.05, 0, -2.0, 0), 30);
+  add(box(0.05, 5.0, 0.05, -3.8, 0.5, 0), 30);
 
-const reeded = (R: number, T: number) => {
-  const g = new THREE.CylinderGeometry(R, R, T * 0.7, 160, 1, true);
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const a = Math.atan2(p.getZ(i), p.getX(i));
-    const k = Math.round(((a + Math.PI) / (Math.PI * 2)) * 160) % 2 ? 0.975 : 1;
-    p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k);
+  for (let y = -1.2; y <= 2.5; y += 1.0) {
+    add(box(7.6, 0.02, 0.02, 0, y, 0), 20);
   }
-  return g;
-};
 
-function coin(add: Add, m: THREE.Matrix4, R: number, face: boolean) {
-  const T = COIN_T * R;
-  const h = T / 2;
-  add(reeded(R, T).applyMatrix4(m), 25);
-  add(lathe([[R * 0.985, h * 0.7], [R, h * 0.85], [R * 0.97, h], [R * 0.86, h], [R * 0.84, h * 0.62]], 96).applyMatrix4(m), 25);
-  add(lathe([[R * 0.84, -h * 0.62], [R * 0.86, -h], [R * 0.97, -h], [R, -h * 0.85], [R * 0.985, -h * 0.7]], 96).applyMatrix4(m), 25);
-  if (!face) return;
-  add(new THREE.RingGeometry(R * 0.7, R * 0.84, 96, 1).rotateX(-Math.PI / 2).translate(0, h * 0.62, 0).applyMatrix4(m), 25);
-  add(new THREE.TorusGeometry(R * 0.7, R * 0.018, 6, 96).rotateX(Math.PI / 2).translate(0, h * 0.62, 0).applyMatrix4(m), 50);
-  for (const r of [0.56, 0.44, 0.32]) add(new THREE.TorusGeometry(R * r, R * 0.009, 5, 80).rotateX(Math.PI / 2).translate(0, h * 0.62, 0).applyMatrix4(m), 18);
-  add(new THREE.CylinderGeometry(R * 0.18, R * 0.2, R * 0.05, 48, 1).translate(0, h * 0.62 + R * 0.025, 0).applyMatrix4(m), 22);
-  for (let i = 0; i < 24; i++) add(new THREE.BoxGeometry(R * 0.1, R * 0.012, R * 0.008).translate(R * 0.25, h * 0.62, 0).rotateY((i * Math.PI) / 12).applyMatrix4(m), 3);
+  // 3D Candlestick bars (ascending growth)
+  const candles: [number, number, number, number][] = [
+    [-3.0, -1.5, 0.6, 0.9],
+    [-2.2, -1.1, 0.8, 1.2],
+    [-1.4, -0.6, 0.7, 1.0],
+    [-0.6, -0.2, 0.9, 1.4],
+    [0.2, 0.3, 1.1, 1.6],
+    [1.0, 0.8, 1.0, 1.5],
+    [1.8, 1.4, 1.2, 1.8],
+    [2.6, 1.9, 1.1, 1.7],
+    [3.2, 2.4, 1.3, 2.0],
+  ];
+
+  for (const [x, y, h, totalH] of candles) {
+    // Candle body
+    add(box(0.35, h, 0.25, x, y, 0), 40);
+    // Candle wick (high/low line)
+    add(box(0.04, totalH, 0.04, x, y, 0), 25);
+  }
+
+  // Ascending Trend Line connecting highs
+  for (let i = 0; i < candles.length - 1; i++) {
+    const [x1, y1, h1] = candles[i];
+    const [x2, y2, h2] = candles[i + 1];
+    const top1 = y1 + h1 / 2;
+    const top2 = y2 + h2 / 2;
+    const len = Math.hypot(x2 - x1, top2 - top1);
+    const ang = Math.atan2(top2 - top1, x2 - x1);
+    add(new THREE.BoxGeometry(len, 0.08, 0.08).rotateZ(ang).translate((x1 + x2) / 2, (top1 + top2) / 2, 0.15), 45);
+  }
 }
 
-const at = (x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) =>
-  new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, "YXZ")), new THREE.Vector3(1, 1, 1));
-
-function buildCoins(add: Add) {
-  const stacks: [number, number, number][] = [[-1.7, -0.6, 5], [0.3, -2.1, 9]];
-  for (const [x, z, n] of stacks)
-    for (let i = 0; i < n; i++) coin(add, at(x + Math.sin(i * 2.3) * 0.03, COIN_T * (i + 0.5), z + Math.cos(i * 1.7) * 0.03, 0, i * 0.4), 1, i === n - 1);
-  coin(add, at(2.0, 1.48, 0.4, Math.PI / 2 - 0.3, -0.3), 1.5, true);
-  coin(add, at(-1.2, COIN_T / 2, 1.7, 0, 0.6), 1, true);
-}
-
-const coins: ShapeBuilder = (count) => ({ ...cloud((add) => buildCoins((g, t) => add(g.rotateX(0.5), t)), count, 0.5), motion: "static" });
+const tradingChart: ShapeBuilder = (count) => ({
+  ...cloud((add) => buildTradingChart((g, thr) => add(g.rotateY(0.2), thr)), count, 0.5),
+  motion: "static",
+});
 
 const exchange: ShapeBuilder = (N) =>
   plan(N, 16, (p) => {
@@ -171,7 +178,7 @@ export const finance: ParticleSet = {
   id: "finance",
   label: "Finance",
   industries: ["finance", "fintech", "banking", "investment", "insurance", "accounting", "crypto", "payments", "treasury"],
-  hero: coins,
+  hero: tradingChart,
   overview: exchange,
   scan: performanceWindow,
   ambient: ledger,
