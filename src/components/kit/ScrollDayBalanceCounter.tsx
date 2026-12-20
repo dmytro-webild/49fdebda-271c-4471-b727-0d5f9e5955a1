@@ -34,7 +34,8 @@ export default function ScrollDayBalanceCounter() {
     };
   }, []);
 
-  const profitPercent = Math.round(progress * 100);
+  const currentBalance = Math.round(100000 + progress * 27533);
+  const profitPercent = (progress * 27.53).toFixed(2);
 
   return (
     <div className="fixed bottom-5 right-5 z-40 w-[280px] rounded-[calc(var(--radius-card)*0.85)] border border-[var(--border)] bg-[var(--card)]/90 p-4 text-[var(--foreground)] shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 hover:border-[var(--accent)]/50 sm:bottom-6 sm:right-6">
@@ -57,10 +58,10 @@ export default function ScrollDayBalanceCounter() {
       <div className="mt-3 flex items-baseline justify-between gap-2">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[var(--label-tracking)] text-[var(--muted-foreground)]">
-            Trading Progress
+            Balance: ${currentBalance.toLocaleString("en-US")}
           </p>
           <p className="[font-family:var(--font-heading)] text-lg font-bold tracking-tight text-[var(--foreground)] mt-0.5">
-            Active
+            Active Growth
           </p>
         </div>
         <div className="text-right">
