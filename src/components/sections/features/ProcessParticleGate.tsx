@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -15,22 +15,12 @@ type ProcessParticleGateProps = {
   title?: string;
   description?: string;
   items?: Step[];
-  scanLabel?: string;
-  scanMeta?: string;
   ariaLabel?: string;
   className?: string;
   traderPhoto?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-const box = {
-  left: "var(--scan-x, -200vw)",
-  top: "var(--scan-y, 0px)",
-  width: "var(--scan-w, 0px)",
-  height: "var(--scan-h, 0px)",
-  opacity: "var(--scan-o, 0)",
-} as CSSProperties;
 
 const TRADER_PHOTO = "https://storage.googleapis.com/webild/users/user_3Nke5rZaTSvjAyBqPLQJCG0OYYV/uploaded-1797797820960-6xb10p6m.jpg";
 
@@ -39,8 +29,6 @@ const ProcessParticleGate = ({
   title = "One system from start to finish",
   description,
   items = [],
-  scanLabel = "Trading Account Window",
-  scanMeta = "Account Growth",
   ariaLabel,
   className,
   traderPhoto = TRADER_PHOTO,
@@ -89,21 +77,6 @@ const ProcessParticleGate = ({
 
   return (
     <section ref={sectionRef} data-particle="scan" aria-label={ariaLabel ?? title} className={cn("relative z-[1] overflow-clip py-[var(--section-space)] text-deep-foreground", className)}>
-      <div aria-hidden="true" style={box} className="pointer-events-none absolute">
-        <div className="absolute left-0 top-0 size-[1.125rem] border-l-2 border-t-2 border-accent" />
-        <div className="absolute right-0 top-0 size-[1.125rem] border-r-2 border-t-2 border-accent" />
-        <div className="absolute bottom-0 left-0 size-[1.125rem] border-b-2 border-l-2 border-accent" />
-        <div className="absolute bottom-0 right-0 size-[1.125rem] border-b-2 border-r-2 border-accent" />
-        <div style={{ top: "calc(var(--scan-p, 0) * 100%)" }} className="absolute inset-x-[0.875rem] h-px bg-accent/60" />
-        <div className="absolute bottom-full left-0 mb-[0.5rem] flex items-center gap-[0.5rem]">
-          <div className="size-[0.375rem] shrink-0 rounded-full bg-accent" />
-          <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-accent">{scanLabel}</p>
-        </div>
-        <p className="absolute right-0 top-full mt-[0.5rem] whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))]">
-          {scanMeta}
-        </p>
-      </div>
-
       <div className="relative mx-auto w-[var(--container)]">
         <div className="mx-auto flex max-w-[56rem] flex-col items-center text-center">
           {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))]">{label}</p>}
