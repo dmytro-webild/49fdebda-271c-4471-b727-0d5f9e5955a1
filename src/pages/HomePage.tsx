@@ -44,7 +44,7 @@ export default function HomePage() {
           items={[
             {
               label: "Lead Trader",
-              title: "Illia — Quantitative Strategy",
+              title: "ILLIA — Quantitative Strategy",
               description: "Proprietary XAUUSD market models developed and executed by Illia, designed for steady monthly returns and strict capital preservation.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3Nke5rZaTSvjAyBqPLQJCG0OYYV/uploaded-1797797820960-6xb10p6m.jpg",
               imageAlt: "Illia - Quantitative Lead Trader",
