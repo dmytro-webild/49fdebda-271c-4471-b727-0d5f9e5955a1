@@ -137,7 +137,7 @@ const ProcessParticleGate = ({
                 </div>
                 <div className="text-right">
                   <span className="rounded-full bg-[var(--accent)]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent)] uppercase border border-[var(--accent)]/30">
-                    XAUUSD Gold Model
+                    XAU/USD Gold
                   </span>
                 </div>
               </div>
