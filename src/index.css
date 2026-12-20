@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;600&family=Onest:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;600&family=Onest:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #14171a;
+  --primary-cta: #0f3328;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #f4f4f2;
-  --secondary-cta-text: #14171a;
-  --background-accent: #f2e600;
+  --secondary-cta: #0b211a;
+  --secondary-cta-text: #e6f2ed;
+  --background-accent: #2ef0a0;
 
-  --background: #ffffff;
-  --foreground: #14171a;
-  --card: #f1f1ee;
+  --background: #04140f;
+  --foreground: #e6f2ed;
+  --card: #0b211a;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,20 +25,20 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #f1f1ee;
-  --muted-foreground: #53575c;
+  --muted: #0b211a;
+  --muted-foreground: #9fb3ab;
   --accent: var(--background-accent);
-  --accent-foreground: #14171a;
-  --deep: #14171a;
+  --accent-foreground: #0a1f17;
+  --deep: #0f2b22;
   --deep-foreground: #ffffff;
   --destructive: #fb6b3c;
   --destructive-foreground: #052424;
-  --border: #dbdcd8;
+  --border: #163a2f;
   --input: #dadede;
   --ring: var(--primary-cta);
 
-  --font-heading: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Sora", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Manrope", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
   --heading-weight: 400;
   --heading-tracking: -0.04em;
@@ -122,14 +122,14 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Manrope", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 400;
     letter-spacing: -0.01em;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Sora", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -301,9 +301,9 @@
   [data-card="deep"] .kit-card {
     --foreground: var(--deep-foreground);
     --card-foreground: var(--deep-foreground);
-    --muted-foreground: #53575c;
+    --muted-foreground: #9fb3ab;
     --primary: #052424;
-    --border: #dbdcd8;
+    --border: #163a2f;
     background: var(--deep);
     color: var(--deep-foreground);
   }
