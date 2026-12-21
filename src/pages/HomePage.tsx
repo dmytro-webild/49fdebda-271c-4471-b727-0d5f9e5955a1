@@ -23,7 +23,7 @@ export default function HomePage() {
         <HeroParticleTruck
           label="GOLDENFELLER"
           title="Your
- Passive income
+ passive income
 with
 Goldenfeller"
           description="Partner with a professional trader. Keep 56% of net trading profits monthly with transparent direct or API options."
