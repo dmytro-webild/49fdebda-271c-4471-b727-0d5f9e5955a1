@@ -22,7 +22,8 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroParticleTruck" data-webild-section-id="HeroParticleTruck-1" data-section="home" data-scene>
         <HeroParticleTruck
           label="GOLDENFELLER"
-          title="Passive income
+          title="Your
+ Passive income
 with
 Goldenfeller"
           description="Partner with a professional trader. Keep 56% of net trading profits monthly with transparent direct or API options."
