@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="lime" data-card="deep" data-pattern="grid">
       <header data-webild-section="Header">
         <NavbarGlassPlate
-          brand="GOLDENFELLER"
+          brand="The Algorithm is the key"
           navItems={[
             {
               name: "Investment Models",
